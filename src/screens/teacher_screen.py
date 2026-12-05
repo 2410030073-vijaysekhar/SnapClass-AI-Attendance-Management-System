@@ -4,6 +4,7 @@ from src.ui.base_layout import style_background_dashboard, style_base_layout
 
 from src.components.header import header_dashboard
 from src.components.subject_card import subject_card
+from src.components.kpi_cards import render_kpi_cards
 from src.database.db import check_teacher_exists, create_teacher, teacher_login, get_teacher_subjects, get_attendance_for_teacher
 from src.components.dialog_create_subject import create_subject_dialog
 from src.components.dialog_share_subject import share_subject_dialog
@@ -274,7 +275,18 @@ def teacher_tab_attendance_records():
     display_df = ( summary.sort_values(by='ts_group' ,ascending=False)
                   [['Time', 'Subject', 'Subject Code', 'Attendance Stats']]
                   )
-    
+
+    total_sessions = len(summary)
+    total_marked = int(summary['Total_Count'].sum())
+    total_present = int(summary['Present_Count'].sum())
+    avg_rate = f"{round((total_present / total_marked) * 100)}%" if total_marked > 0 else "—"
+    unique_subjects = int(summary['Subject Code'].nunique())
+    render_kpi_cards([
+        ("Total Sessions", total_sessions, "Attendance logs saved", "#4F46E5"),
+        ("Avg Attendance", avg_rate, f"{total_present} of {total_marked} present", "#10B981"),
+        ("Subjects Tracked", unique_subjects, "With recorded classes", "#0EA5E9"),
+    ])
+
     st.dataframe(display_df, width='stretch', hide_index=True)
 
 
