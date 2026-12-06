@@ -179,23 +179,61 @@ def style_base_layout():
             }
 
             /* Inputs, Selectboxes & Uploader */
-            [data-testid="stTextInput"] input {
+            [data-testid="stTextInput"] [data-baseweb="input"],
+            [data-testid="stTextInput"] [data-baseweb="base-input"] {
                 background-color: #FFFFFF !important;
-                border: 1px solid #CBD5E1 !important;
+                border-color: #CBD5E1 !important;
                 border-radius: 10px !important;
-                color: #0F172A !important;
-                padding: 0.55rem 0.75rem !important;
-                transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
             }
 
-            [data-testid="stTextInput"] input:focus {
+            [data-testid="stTextInput"] input {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                -webkit-text-fill-color: #0F172A !important;
+                caret-color: #4F46E5 !important;
+                padding: 0.55rem 0.75rem !important;
+            }
+
+            [data-testid="stTextInput"] input::placeholder {
+                color: #94A3B8 !important;
+                -webkit-text-fill-color: #94A3B8 !important;
+                opacity: 1 !important;
+            }
+
+            [data-testid="stTextInput"] input:-webkit-autofill,
+            [data-testid="stTextInput"] input:-webkit-autofill:hover,
+            [data-testid="stTextInput"] input:-webkit-autofill:focus {
+                -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+                -webkit-text-fill-color: #0F172A !important;
+                caret-color: #4F46E5 !important;
+            }
+
+            [data-testid="stTextInput"] [data-baseweb="input"]:focus-within {
                 border-color: #4F46E5 !important;
                 box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
             }
 
-            [data-testid="stSelectbox"] > div > div {
+            [data-testid="stTextInput"] button {
+                background-color: transparent !important;
+                color: #475569 !important;
+            }
+
+            [data-testid="stSelectbox"] > div > div,
+            [data-testid="stSelectbox"] [data-baseweb="select"] > div {
                 background-color: #FFFFFF !important;
                 border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                color: #0F172A !important;
+            }
+
+            [data-testid="stSelectbox"] * {
+                color: #0F172A !important;
+            }
+
+            div[data-baseweb="popover"],
+            div[data-baseweb="popover"] ul {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
                 border-radius: 10px !important;
             }
 
@@ -203,6 +241,7 @@ def style_base_layout():
                 background-color: #F8FAFC !important;
                 border: 1.5px dashed #CBD5E1 !important;
                 border-radius: 14px !important;
+                color: #0F172A !important;
                 transition: border-color 0.18s ease, background-color 0.18s ease !important;
             }
 
@@ -211,7 +250,7 @@ def style_base_layout():
                 border-color: #4F46E5 !important;
             }
 
-            /* Cards, Containers, Alerts, Dialogs & Media */
+            /* Cards, Containers, Alerts, Toasts, Dialogs & Media */
             [data-testid="stVerticalBlockBorderWrapper"] {
                 background-color: #FFFFFF !important;
                 border-radius: 18px !important;
@@ -244,9 +283,25 @@ def style_base_layout():
             [data-testid="stAlert"] {
                 border-radius: 12px !important;
                 border: 1px solid rgba(15, 23, 42, 0.08) !important;
+                color: #0F172A !important;
+            }
+
+            [data-testid="stToast"] {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                border: 1px solid #E2E8F0 !important;
+                border-left: 4px solid #4F46E5 !important;
+                border-radius: 12px !important;
+                box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.16) !important;
+            }
+
+            [data-testid="stToast"] * {
+                color: #0F172A !important;
             }
 
             div[role="dialog"] {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
                 border-radius: 20px !important;
                 border: 1px solid #E2E8F0 !important;
                 box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18) !important;
